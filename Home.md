@@ -81,7 +81,7 @@ encoder.limitedRead(0, 10);
 Sets the value oft the encoder to the `pos` parameter and returns `HIGH` if succesful else it returns `LOW`.
 
 ### Parameters
-`int pos` - the position to set the encoder to
+`int pos` - the position to set the encoder value to
 
 ### Example
 ```c++
