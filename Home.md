@@ -7,6 +7,8 @@
 
 `Encoder.limitedRead()`
 
+`Encoder.setPosition()`
+
 ## Encoder encoder()
 ### Description
 Sets up the pins.
@@ -73,3 +75,20 @@ Returns an integer that can be changed by the rotary encoder but can be given a 
 //Returns the value constrained between 0 and 10
 encoder.limitedRead(0, 10);
 ```
+
+## Encoder.setPosition()
+### Description
+Sets the value oft the encoder to the `pos` parameter and returns `HIGH` if succesful else it returns `LOW`.
+
+### Parameters
+`int pos` - the position to set the encoder to
+
+### Example
+```c++
+//sets the position of the encoder to zero
+encoder.setPosition(0);
+```
+
+```c++
+//if succesful at setting the value to zero it will print "1"
+Serial.println(encoder.setPosition(0))
