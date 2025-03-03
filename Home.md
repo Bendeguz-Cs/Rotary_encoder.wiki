@@ -9,6 +9,8 @@
 
 `Encoder.setPosition()`
 
+`Encoder.scale()`
+
 ## Encoder encoder()
 ### Description
 Sets up the pins.
@@ -91,4 +93,18 @@ encoder.setPosition(0);
 
 ```c++
 //if succesful at setting the value to zero it will print "1"
-Serial.println(encoder.setPosition(0))
+Serial.println(encoder.setPosition(0));
+```
+
+## Encoder.sscale()
+### Description
+Sets how much the `position` changes for one click of the rotary encoder
+
+### Parameters
+`int scale` - the amount the `position` changes per click
+
+### Example
+```c++
+//sets the scaling to 10
+encoder.scale(10);
+```
