@@ -96,7 +96,7 @@ encoder.setPosition(0);
 Serial.println(encoder.setPosition(0));
 ```
 
-## Encoder.sscale()
+## Encoder.scale()
 ### Description
 Sets how much the `position` changes for one click of the rotary encoder
 
