@@ -1,15 +1,15 @@
 # Functions
-`Encoder encoder()`
+ - `Encoder encoder()`
 
-`Encoder.begin()`
+ - `Encoder.begin()`
 
-`Encoder.read()`
+ - `Encoder.read()`
 
-`Encoder.limitedRead()`
+ - `Encoder.limitedRead()`
 
-`Encoder.setPosition()`
+ - `Encoder.setPosition()`
 
-`Encoder.scale()`
+ - `Encoder.scale()`
 
 ## Encoder encoder()
 ### Description
