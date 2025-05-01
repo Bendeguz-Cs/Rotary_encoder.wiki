@@ -98,7 +98,7 @@ Serial.println(encoder.setPosition(0));
 
 ## Encoder.scale()
 ### Description
-Sets how much the `position` changes for one click of the rotary encoder
+Sets increments of the output
 
 ### Parameters
 `int scale` - the amount the `position` changes per click
