@@ -1,15 +1,19 @@
 # Functions
- - `Encoder encoder()`
+ - [`Encoder encoder()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoder-encoder)
 
- - `Encoder.begin()`
+ - [`Encoder.begin()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderbegin)
 
- - `Encoder.read()`
+ - [`Encoder.read()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderread)
 
- - `Encoder.limitedRead()`
+ - [`Encoder.limitedRead()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderlimitedread)
 
- - `Encoder.setPosition()`
+ - [`Encoder.setPosition()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetposition)
 
- - `Encoder.scale()`
+ - [`Encoder.scale()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderscale)
+
+ - [`Encoder.motion()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodermotion)
+
+ - [`Encoder.setDebounceTime()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetdebouncetime)
 
 ## Encoder encoder()
 ### Description
@@ -27,9 +31,9 @@ Encoder encoder(5, 4);
 ```
 
 ### Parameters
-`CLK_pin` - CLK pin of the encoder
+ - `CLK_pin` - CLK pin of the encoder
 
-`DT_pin` - DT pin of the encoder
+ - `DT_pin` - DT pin of the encoder
 
 ### Example
 ```c++
@@ -42,7 +46,7 @@ Encoder encoder(4, 5);
 Initializes the library.
 
 ### Parameters
-none
+ - none
 
 ### Example
 ```c++
@@ -55,7 +59,7 @@ encoder.begin();
 Returns an integer that can be changed by the rotary encoder.
 
 ### Parameters
-none
+ - none
 
 ### Example
 ```c++
@@ -68,9 +72,9 @@ encoder.read();
 Returns an integer that can be changed by the rotary encoder but can be given a lower and an upper limit.
 
 ### Parameters
-`int Minval` - lower stop
+ - `int Minval` - lower stop
 
-`int Maxval` - upper stop
+ - `int Maxval` - upper stop
 
 ### Example
 ```c++
@@ -83,7 +87,7 @@ encoder.limitedRead(0, 10);
 Sets the value oft the encoder to the `pos` parameter and returns `HIGH` if succesful else it returns `LOW`.
 
 ### Parameters
-`int pos` - the position to set the encoder value to
+ - `int pos` - the position to set the encoder value to
 
 ### Example
 ```c++
@@ -101,10 +105,39 @@ Serial.println(encoder.setPosition(0));
 Sets increments of the output
 
 ### Parameters
-`int scale` - the amount the `position` changes per click
+ - `int scale` - the amount the `position` changes per click
 
 ### Example
 ```c++
 //sets the scaling to 10
 encoder.scale(10);
+```
+
+## Encoder.motion()
+### Description
+Returns `true` when the encoder was moved
+
+### Parameters
+ - none
+
+### Example
+```c++
+//checks for motion
+if(encoder.motion()) {  //only print the value of the encoder if it was moved
+  Serial.println(encoder.read());
+}
+```
+
+## Encoder.setDebounceTime()
+### Description
+Sets the time waiting between checking the encoder's pins
+
+### Parameters
+ - int debounce_time
+
+### Example
+```c++
+//sets the debounce time to 2 milliseconds
+encoder.setDebounceTime(2)
+}
 ```
