@@ -126,7 +126,7 @@ encoder.setDirection(false);
 
 ## Encoder.getDirection()
  >[!IMPORTANT]
- > This function hasn't been release yet, it's planned for version `2.5.0`, which should release until the end of March 2026
+ > This function hasn't been released yet, it's planned for version `2.5.0`, which should release until the end of March 2026
 ### Description
 returns the current software direction of the encoder instance.
 
