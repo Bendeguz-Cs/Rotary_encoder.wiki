@@ -21,7 +21,10 @@ Serial.println(encoder.getMotion());
 ```
 
 > [!NOTE]
-> This function was removed in version `2.0.0`
+> This function was removed in version [`2.0.0`](https://github.com/Bendeguz-Cs/Rotary_encoder/tree/v2.0.0)
+
+> [!NOTE]
+> This function is available in a similar way as [`encoder.motion()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodermotion)
 
 ## Encoder.getDirection()
 ### Description
@@ -37,4 +40,8 @@ Serial.println(encoder.getDirection());
 ```
 
 > [!NOTE]
-> This function was removed in version `2.0.0`
+> This function was removed in version [`2.0.0`](https://github.com/Bendeguz-Cs/Rotary_encoder/tree/v2.0.0)
+
+> [!NOTE]
+> This function is being reintroduced under the same name in [`2.5.0`](https://github.com/Bendeguz-Cs/Rotary_encoder/tree/v2.5.0)
+> You can access the documentation [here](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodergetdirection)
