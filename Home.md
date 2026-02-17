@@ -9,9 +9,15 @@
 
  - [`Encoder.setPosition()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetposition)
 
+ - [`Encoder.setDirection()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetdirection)
+
+ - [`Encoder.getDirection()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodergetdirection)
+
  - [`Encoder.scale()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderscale)
 
  - [`Encoder.motion()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodermotion)
+
+ - [`Encoder.lastMotionSince()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderlastmotionsince)
 
  - [`Encoder.setDebounceTime()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetdebouncetime)
 
@@ -21,12 +27,12 @@ Sets up the pins.
 If the value goes up for the wrong direction of rotation then flip the pins:
 
 ```c++
-//value goes up for right turn
+//value goes up for CW
 Encoder encoder(4, 5);
 ```
 
 ```c++
-//value goes up for left turn
+//value goes up for CCW
 Encoder encoder(5, 4);
 ```
 
@@ -84,7 +90,7 @@ encoder.limitedRead(0, 10);
 
 ## Encoder.setPosition()
 ### Description
-Sets the value oft the encoder to the `pos` parameter and returns `HIGH` if succesful else it returns `LOW`.
+Sets the value of the encoder to the `pos` parameter and returns `HIGH` if succesful else it returns `LOW`.
 
 ### Parameters
  - `int pos` - the position to set the encoder value to
@@ -98,6 +104,45 @@ encoder.setPosition(0);
 ```c++
 //if succesful at setting the value to zero it will print "1"
 Serial.println(encoder.setPosition(0));
+```
+
+## Encoder.setDirection()
+### Description
+Sets the direction of the encoder used for incrementing/decrementing the output.
+
+### Parameters
+ - `bool direction` - can flip the direction of the encoder from the software side. Default value is `false`.
+
+### Example
+```c++
+//flips the input direction
+encoder.setDirection(true);
+```
+
+```c++
+//flips input direction back
+encoder.setDirection(false);
+```
+
+## Encoder.getDirection()
+ >[!IMPORTANT]
+ > This function hasn't been release yet, it's planned for version `2.5.0`, which should release until the end of March 2026
+### Description
+returns the current software direction of the encoder instance.
+
+### Parameters
+none
+
+### Example
+
+```c++
+//print the current software direction
+Serial.println(encoder.getDirection());
+```
+
+```c++
+//flips encoder software direction
+encoder.setDirection(!encoder.getDirection());
 ```
 
 ## Encoder.scale()
@@ -115,7 +160,7 @@ encoder.scale(10);
 
 ## Encoder.motion()
 ### Description
-Returns `true` when the encoder was moved
+Returns `true` when the encoder was moved and keeps its value until it gets called, after that it goes back to `false`
 
 ### Parameters
  - none
@@ -126,6 +171,24 @@ Returns `true` when the encoder was moved
 if(encoder.motion()) {  //only print the value of the encoder if it was moved
   Serial.println(encoder.read());
 }
+```
+
+## Encoder.lastMotionSince()
+### Description
+returns `true` if the encoder has not had any motion for more than the amount of time you set.
+
+### Parameters
+ - `int noMotionTime` - the time of no motion required to return true
+
+### Example
+```c++
+//sets the position of the encoder to zero
+encoder.setPosition(0);
+```
+
+```c++
+//if succesful at setting the value to zero it will print "1"
+Serial.println(encoder.setPosition(0));
 ```
 
 ## Encoder.setDebounceTime()
