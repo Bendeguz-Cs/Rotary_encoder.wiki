@@ -20,6 +20,9 @@ none
 Serial.println(encoder.getMotion());
 ```
 
+> [!NOTE]
+> This function was removed in version `2.0.0`
+
 ## Encoder.getDirection()
 ### Description
 Returns `1` for CW rotation, `-1` for CCW rotation
@@ -32,3 +35,6 @@ none
 //
 Serial.println(encoder.getDirection());
 ```
+
+> [!NOTE]
+> This function was removed in version `2.0.0`
