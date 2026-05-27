@@ -7,6 +7,8 @@
 
 `getDirection()`
 
+`limitedRead()`
+
 ## Encoder.getMotion()
 ### Description
 Returns `true` if the encoder is moving, if t's not then it will return `false`
@@ -43,5 +45,23 @@ Serial.println(encoder.getDirection());
 > This function was removed in version [`2.0.0`](https://github.com/Bendeguz-Cs/Rotary_encoder/tree/v2.0.0)
 
 > [!NOTE]
-> This function is being reintroduced under the same name in [`2.5.0`](https://github.com/Bendeguz-Cs/Rotary_encoder/tree/v2.5.0)
+> This function is being reintroduced under the same name but ****DIFFERENT FUNCTION**** in [`2.5.0`](https://github.com/Bendeguz-Cs/Rotary_encoder/tree/v2.5.0)
 > You can access the documentation [here](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodergetdirection)
+
+## Encoder.limitedRead()
+### Description
+Returns an integer that can be changed by the rotary encoder but can be given a lower and an upper limit.
+
+### Parameters
+ - `int Minval` - lower stop
+
+ - `int Maxval` - upper stop
+
+### Example
+```c++
+//Returns the value constrained between 0 and 10
+encoder.limitedRead(0, 10);
+```
+
+ > [!NOTE]
+ > The replacement function for this is [`setLimits()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetlimits)
