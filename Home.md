@@ -5,7 +5,7 @@
 
  - [`Encoder.read()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderread)
 
- - [`Encoder.limitedRead()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderlimitedread)
+ - [`Encoder.setLimits()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetlimits)
 
  - [`Encoder.setPosition()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetposition)
 
@@ -20,6 +20,8 @@
  - [`Encoder.lastMotionSince()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderlastmotionsince)
 
  - [`Encoder.setDebounceTime()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetdebouncetime)
+
+ - [`Encoder.LEDRing()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderledring)
 
 ## Encoder encoder()
 ### Description
@@ -73,19 +75,20 @@ Returns an integer that can be changed by the rotary encoder.
 encoder.read();
 ```
 
-## Encoder.limitedRead()
+## Encoder.setLimits()
 ### Description
 Returns an integer that can be changed by the rotary encoder but can be given a lower and an upper limit.
 
 ### Parameters
- - `int Minval` - lower stop
+ - `long Minval` - lower stop
 
- - `int Maxval` - upper stop
+ - `long Maxval` - upper stop
 
 ### Example
 ```c++
-//Returns the value constrained between 0 and 10
-encoder.limitedRead(0, 10);
+//Constrains the encoder output value between 0 and 10
+//affects the read() function
+encoder.setLimits(0, 10);
 ```
 
 ## Encoder.setPosition()
@@ -126,7 +129,7 @@ encoder.setDirection(false);
 
 ## Encoder.getDirection()
  >[!IMPORTANT]
- > This function hasn't been released yet, it's planned for version `2.5.0`, which should release until the end of March 2026
+ > This function hasn't been released yet
 ### Description
 returns the current software direction of the encoder instance.
 
@@ -196,7 +199,7 @@ Serial.println(encoder.setPosition(0));
 Sets the time waiting between checking the encoder's pins
 
 ### Parameters
- - int debounce_time
+ - `int debounce_time`
 
 ### Example
 ```c++
@@ -204,3 +207,27 @@ Sets the time waiting between checking the encoder's pins
 encoder.setDebounceTime(2)
 }
 ```
+
+## Encoder.LEDRing()
+### Description
+Initializes the NeoPixel ring.
+
+### Parameters
+ - `int ledPin`
+ - `uint16_t ledCount`
+
+### Example
+```c++
+//initialize the library
+encoder.begin();
+```
+
+# Hardware
+
+For testing and development of this library I'm using my custom board manufactured by [PCBWay](https://www.pcbway.com)
+
+You can find and download all design and manufacturing files + schematics [here](https://www.pcbway.com/project/shareproject/Rotary_encoder_w_LED_ring_6f54efc7.html).
+
+Special thanks to PCBWay for sponsoring the production of the prototype boards used in this project.
+
+<img width="169" height="51" alt="image" src="https://github.com/user-attachments/assets/cadc9b50-77c6-4b7f-9263-1af4391e1b8d" />
