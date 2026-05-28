@@ -23,6 +23,10 @@
 
  - [`Encoder.LEDRing()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoderledring)
 
+---
+
+**[Pattern functions](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki/LED-patterns)**
+
 ## Encoder encoder()
 ### Description
 Sets up the pins.
