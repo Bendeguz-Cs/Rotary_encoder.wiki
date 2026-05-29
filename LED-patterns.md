@@ -45,3 +45,53 @@ encoder.fillBarPattern(25, 25, 25); //start the bar pattern which will be filled
 ### Preview
 
 coming soon
+
+## `gradientBarPattern()`
+
+### Description
+
+This function is just like the bar pattern but with a gradient between the two colors with the start and end colors always being at full saturation at the end of the currently visible spectrum. With [`fixedGradientBarPattern()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki/LED-patterns#fixedgradientbarpattern) the full saturation is always at the first and last LED, even if that LED is off.
+
+### Parameters
+ - `byte startRed`
+ - `byte startGreen`
+ - `byte startBlue`
+ - `byte endRed`
+ - `byte endGreen`
+ - `byte endBlue`
+
+### Usage
+```c++
+//                     start colors | end colors
+//                         r, g, b, |r, g, b
+encoder.gradientBarPattern(0, 25, 0, 0, 0, 25); //start the bar pattern which will be filled from the first pixel with a green-blue gradient
+```
+
+### Preview
+
+coming soon
+
+## `fixedGradientBarPattern()`
+
+### Description
+
+This function is like the default bar pattern but with a gradient with the start and end colors fixed to the first and last LEDs of the ring or bar instead of the first and last turned on LEDs. That behavior is available with the [`gradientBarPattern()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki/LED-patterns#gradientbarpattern) function.
+
+### Parameters
+ - `byte startRed`
+ - `byte startGreen`
+ - `byte startBlue`
+ - `byte endRed`
+ - `byte endGreen`
+ - `byte endBlue`
+
+### Usage
+```c++
+//                     start colors | end colors
+//                         r, g, b, |r, g, b
+encoder.fixedGradientBarPattern(0, 25, 0, 0, 0, 25); //start the bar pattern which will be filled from the first pixel with a green-blue gradient
+```
+
+### Preview
+
+coming soon
