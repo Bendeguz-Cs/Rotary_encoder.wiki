@@ -1,3 +1,5 @@
+You can find the retired functions [here](https://www.github.com/Bendeguz-Cs/Rotary_encoder/wiki/DEPRECATED).
+
 # Functions
  - [`Encoder encoder()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encoder-encoder)
 
