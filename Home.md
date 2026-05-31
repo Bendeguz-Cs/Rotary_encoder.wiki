@@ -136,8 +136,6 @@ encoder.setDirection(false);
 ```
 
 ## Encoder.getDirection()
- >[!IMPORTANT]
- > This function hasn't been released yet
 ### Description
 returns the current software direction of the encoder instance.
 
