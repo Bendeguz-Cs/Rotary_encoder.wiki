@@ -64,4 +64,7 @@ encoder.limitedRead(0, 10);
 ```
 
  > [!NOTE]
+ > This function is still available for compatibility, however it is not recommended for new projects and is either not present or non-functional in all versions from **3.0.0** to **3.0.2**
+
+ > [!NOTE]
  > The replacement function for this is [`setLimits()`](https://github.com/Bendeguz-Cs/Rotary_encoder/wiki#encodersetlimits)
